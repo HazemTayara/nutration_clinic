@@ -24,14 +24,14 @@ class DietDay extends Model
 
     public function meals(): HasMany
     {
-        return $this->hasMany(Meal::class);
+        return $this->hasMany(Meal::class)->orderBy('created_at');
     }
 
     // Helper: get total nutrition for the day
     public function getTotalNutritionAttribute(): array
     {
         $totals = ['calories' => 0, 'carbs' => 0, 'protein' => 0, 'fat' => 0];
-        
+
         foreach ($this->meals as $meal) {
             $mealTotals = $meal->total_nutrition;
             $totals['calories'] += $mealTotals['calories'];
@@ -39,7 +39,7 @@ class DietDay extends Model
             $totals['protein'] += $mealTotals['protein'];
             $totals['fat'] += $mealTotals['fat'];
         }
-        
+
         return array_map(fn($v) => round($v, 2), $totals);
     }
 }

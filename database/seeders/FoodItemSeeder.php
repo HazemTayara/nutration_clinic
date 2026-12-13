@@ -7,7 +7,7 @@ use App\Models\FoodCategory;
 use App\Models\FoodItem;
 use App\Models\Unit;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+
 
 class FoodItemSeeder extends Seeder
 {

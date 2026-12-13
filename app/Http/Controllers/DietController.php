@@ -8,6 +8,8 @@ use App\Models\PatientMeasurement;
 use App\Models\DietDay;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Exports\DietExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DietController extends Controller
 {
@@ -79,6 +81,12 @@ class DietController extends Controller
         $foodItems = \App\Models\FoodItem::with('unit')->orderBy('name')->get();
 
         return view('diets.show', compact('diet', 'targets', 'foodItems'));
+    }
+
+    public function export(Diet $diet)
+    {
+        $export = new DietExport($diet);
+        return Excel::download($export, $export->getFilename());
     }
 
     public function destroy(Diet $diet)

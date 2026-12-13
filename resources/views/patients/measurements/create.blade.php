@@ -184,7 +184,7 @@
                                     تعديل السعرات (سعرة) <span class="required-asterisk">*</span>
                                 </label>
                                 <div class="input-group input-group-lg">
-                                    <input type="number" step="1" min="100" max="1000"
+                                    <input type="number" step="1" min="-1000" max="1000"
                                         class="form-control @error('bee_custom') is-invalid @enderror" id="bee_custom"
                                         name="bee_custom" value="{{ old('bee_custom', 500) }}" placeholder="500">
                                     <span class="input-group-text">سعرة</span>
@@ -194,7 +194,7 @@
                                 @enderror
                                 <small class="text-muted">
                                     <i class="fas fa-info-circle ms-1"></i>
-                                    النطاق الموصى به: 100-1000 سعرة عجز
+                                    النطاق الموصى به: -1000 إلى 1000 سعرة عجز
                                 </small>
                             </div>
 

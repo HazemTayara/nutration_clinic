@@ -41,4 +41,9 @@ Route::prefix('meals/{meal}')->name('meals.')->group(function () {
     Route::delete('items/{mealItem}', [MealItemController::class, 'destroy'])->name('items.destroy');
 });
 
+Route::patch('meal-items/{mealItem}/quantity', [MealItemController::class, 'updateQuantity'])->name('meal-items.quantity.update');
+
 Route::delete('meals/{meal}', [MealController::class, 'destroy'])->name('meals.destroy');
+Route::patch('meals/{meal}/name', [MealController::class, 'updateName'])->name('meals.name.update');
+
+Route::get('diets/{diet}/export', [DietController::class, 'export'])->name('diets.export');

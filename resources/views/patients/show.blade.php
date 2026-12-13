@@ -161,7 +161,7 @@
                                 <div class="measurement-card">
                                     <div class="d-flex justify-content-between align-items-start mb-3">
                                         <div>
-                                            <h5 class="mb-1">حمية {{ $loop->iteration }}</h5>
+                                            <h5 class="mb-1">حمية {{ $patient->measurements->count() - $loop->iteration + 1 }}</h5>
                                             <small class="text-muted">
                                                 <i class="far fa-calendar ms-1"></i>
                                                 {{ $measurement->created_at->format('M d, Y') }}

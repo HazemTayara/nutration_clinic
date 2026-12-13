@@ -48,14 +48,16 @@ class FoodItemController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'food_category_id' => 'required|exists:food_categories,id',
-            'calories' => 'required|numeric|min:0',
+            // 'calories' => 'required|numeric|min:0',
             'carbs' => 'required|numeric|min:0',
             'protein' => 'required|numeric|min:0',
             'fat' => 'required|numeric|min:0',
             'portion_quantity' => 'required|numeric|min:0',
             'unit_id' => 'required|exists:units,id',
         ]);
-
+        // $calories = carb * 4 + protein * 4 + fat * 9
+        $calculatedCalories = ($validated['carbs'] * 4) + ($validated['protein'] * 4) + ($validated['fat'] * 9);
+        $validated['calories'] = $calculatedCalories;
         FoodItem::create($validated);
 
         return redirect()->route('food-items.index')

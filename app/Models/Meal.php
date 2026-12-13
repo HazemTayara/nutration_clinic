@@ -11,6 +11,7 @@ class Meal extends Model
     protected $fillable = [
         'diet_day_id',
         'type',
+        'name',
     ];
 
     const TYPES = ['breakfast', 'lunch', 'dinner', 'snack'];
@@ -25,11 +26,10 @@ class Meal extends Model
         return $this->hasMany(MealItem::class);
     }
 
-    // Helper: get total nutrition for the meal
     public function getTotalNutritionAttribute(): array
     {
         $totals = ['calories' => 0, 'carbs' => 0, 'protein' => 0, 'fat' => 0];
-        
+
         foreach ($this->mealItems as $item) {
             $nutrition = $item->foodItem->calculateNutrition($item->quantity);
             $totals['calories'] += $nutrition['calories'];
@@ -37,11 +37,10 @@ class Meal extends Model
             $totals['protein'] += $nutrition['protein'];
             $totals['fat'] += $nutrition['fat'];
         }
-        
+
         return array_map(fn($v) => round($v, 2), $totals);
     }
 
-    // Helper: count snacks for validation
     public static function countSnacksForDay(int $dietDayId): int
     {
         return self::where('diet_day_id', $dietDayId)

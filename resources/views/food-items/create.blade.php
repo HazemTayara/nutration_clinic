@@ -178,7 +178,7 @@
                                     <h5 class="nutrition-title mb-0">
                                         <i class="fas fa-chart-pie ms-2"></i>القيم الغذائية (لكل حصة)
                                     </h5>
-                                    <div class="quick-fill-buttons">
+                                    {{-- <div class="quick-fill-buttons">
                                         <button type="button" class="quick-fill-btn" onclick="fillExample('chicken')">
                                             <i class="fas fa-drumstick-bite ms-1"></i>دجاج
                                         </button>
@@ -188,22 +188,38 @@
                                         <button type="button" class="quick-fill-btn" onclick="fillExample('apple')">
                                             <i class="fas fa-apple-alt ms-1"></i>تفاح
                                         </button>
-                                    </div>
+                                    </div> --}}
                                 </div>
 
                                 <div class="row g-3 mt-2">
-                                    <div class="col-md-3">
+                                    {{-- <div class="col-md-3">
                                         <label for="calories" class="form-label fw-semibold">
                                             السعرات الحرارية <span class="required-asterisk">*</span>
                                         </label>
                                         <div class="input-group">
                                             <input type="number" step="0.01" min="0"
-                                                class="form-control @error('calories') is-invalid @enderror"
+                                                class="form-control"
                                                 id="calories" name="calories"
-                                                value="{{ old('calories') }}" placeholder="0.00">
+                                                value="{{  }}" placeholder="0.00">
                                             <span class="input-group-text">سعرة</span>
                                         </div>
                                         @error('calories')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div> --}}
+
+                                    <div class="col-md-3">
+                                        <label for="carbs" class="form-label fw-semibold">
+                                            الكربوهيدرات <span class="required-asterisk">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" step="0.01" min="0"
+                                                class="form-control @error('carbs') is-invalid @enderror"
+                                                id="carbs" name="carbs"
+                                                value="{{ old('carbs') }}" placeholder="0.00">
+                                            <span class="input-group-text">جم</span>
+                                        </div>
+                                        @error('carbs')
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
@@ -220,22 +236,6 @@
                                             <span class="input-group-text">جم</span>
                                         </div>
                                         @error('protein')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <label for="carbs" class="form-label fw-semibold">
-                                            الكربوهيدرات <span class="required-asterisk">*</span>
-                                        </label>
-                                        <div class="input-group">
-                                            <input type="number" step="0.01" min="0"
-                                                class="form-control @error('carbs') is-invalid @enderror"
-                                                id="carbs" name="carbs"
-                                                value="{{ old('carbs') }}" placeholder="0.00">
-                                            <span class="input-group-text">جم</span>
-                                        </div>
-                                        @error('carbs')
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
@@ -356,33 +356,6 @@
         ['carbs', 'protein', 'fat'].forEach(id => {
             document.getElementById(id).addEventListener('input', updateMacroPreview);
         });
-
-        // Quick fill examples
-        function fillExample(type) {
-            const examples = {
-                chicken: { cal: 165, prot: 31, carb: 0, fat: 3.6 },
-                rice: { cal: 130, prot: 2.7, carb: 28, fat: 0.3 },
-                apple: { cal: 52, prot: 0.3, carb: 14, fat: 0.2 }
-            };
-
-            const data = examples[type];
-            if (data) {
-                document.getElementById('calories').value = data.cal;
-                document.getElementById('protein').value = data.prot;
-                document.getElementById('carbs').value = data.carb;
-                document.getElementById('fat').value = data.fat;
-                updateMacroPreview();
-
-                // Small animation feedback
-                Swal.fire({
-                    title: 'تم تحميل المثال!',
-                    text: `تم إدراج قيم ${type === 'chicken' ? 'الدجاج' : type === 'rice' ? 'الأرز' : 'التفاح'}`,
-                    icon: 'success',
-                    timer: 1500,
-                    showConfirmButton: false
-                });
-            }
-        }
 
         // Initialize preview on page load
         document.addEventListener('DOMContentLoaded', updateMacroPreview);

@@ -699,7 +699,7 @@
         <div class="main-content">
             <div class="top-bar">
                 <h1 class="page-title">@yield('page-title', 'نظرة عامة على العيادة')</h1>
-                <div class="dropdown user-dropdown">
+                {{-- <div class="dropdown user-dropdown">
                     <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown"
                         aria-expanded="false">
                         <i class="fas fa-user-md me-2" style="color: var(--primary);"></i> د.
@@ -719,7 +719,7 @@
                             </form>
                         </li>
                     </ul>
-                </div>
+                </div> --}}
             </div>
 
             <div class="content-area">

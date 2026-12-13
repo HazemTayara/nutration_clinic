@@ -50,7 +50,7 @@ class FoodItem extends Model
     // Helper: calculate nutrition for specific quantity
     public function calculateNutrition(float $quantity): array
     {
-        $factor = $quantity / 100;
+        $factor = $quantity;
         return [
             'calories' => round($this->calories * $factor, 2),
             'carbs' => round($this->carbs * $factor, 2),
